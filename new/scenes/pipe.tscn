@@ -19,28 +19,30 @@ size = Vector2(64, 528)
 script = ExtResource("1_arpqm")
 
 [node name="Lower" type="Sprite2D" parent="." unique_id=413337961]
+position = Vector2(0, 48)
 texture = ExtResource("1_8x3ej")
 offset = Vector2(0, 360)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=83458763]
-position = Vector2(0, 96)
+position = Vector2(0, 144)
 shape = SubResource("RectangleShape2D_8x3ej")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1619023761]
-position = Vector2(-0.5, 376)
+position = Vector2(0, 424)
 shape = SubResource("RectangleShape2D_arpqm")
 
 [node name="Upper" type="Sprite2D" parent="." unique_id=732334811]
+position = Vector2(0, -48)
 texture = ExtResource("1_8x3ej")
 offset = Vector2(0, -360)
 flip_v = true
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1451099551]
-position = Vector2(0, -96)
+position = Vector2(0, -144)
 shape = SubResource("RectangleShape2D_8p0di")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=1754988628]
-position = Vector2(0, -376)
+position = Vector2(0, -424)
 shape = SubResource("RectangleShape2D_ejsh2")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

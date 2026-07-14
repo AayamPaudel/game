@@ -14,12 +14,12 @@ var pipes : Array
 const PIPE_DELAY : int = 100
 const PIPE_RANGE : int = 200
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$PipeTimer.start
+	$PipeTimer.start()
 	screen_size = get_window().size
 	ground_height = $Ground.get_node("Sprite2D").texture.get_height()
-	new_game() # Replace with function body.
+	$Ground.hit_ground.connect(bird_hit) 
+	new_game()
 
 func new_game():
 	game_running = false
@@ -52,19 +52,27 @@ func _process(delta: float) -> void:
 		if scroll >=screen_size.x:
 			scroll = 0
 		$Ground.position.x = -scroll
+		for pipe in pipes:
+			pipe.position.x -= SCROLL_SPEED
+			
+		for i in range(pipes.size() - 1, -1, -1):
+			if pipes[i].position.x < -100:
+				pipes[i].queue_free()
+				pipes.remove_at(i)
 
 func _on_pipe_timer_timeout() -> void:
-	generate_pipes() # Replace with function body.
+	generate_pipes()
 
 func generate_pipes():
 	var pipe = pipe_scene.instantiate()
 	pipe.position.x = screen_size.x
-	#var base_y = (screen_size.y - ground_height) / 2.0
-	#var random_offset = randi_range(-PIPE_RANGE, PIPE_RANGE)
 	pipe.position.y = (screen_size.y - ground_height) / 2 + randi_range(-PIPE_RANGE, PIPE_RANGE)
 	pipe.hit.connect(bird_hit)
 	add_child(pipe)
 	pipes.append(pipe)
 
 func bird_hit():
-	pass
+	$PipeTimer.stop()
+	$Bird.flying = false
+	game_running = false
+	game_over = true
